@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>2048 数字合成 · zhigang.cc</title>
+  <style>
+    :root {
+      --bg: #f5f7fa; --surface: #ffffff; --text: #111827; --sub: #6b7280;
+      --border: rgba(15, 23, 42, 0.08); --board: #bbada0; --cell: rgba(238, 228, 218, 0.35);
+    }
+    [data-theme="dark"] {
+      --bg: #0b0f14; --surface: #141a22; --text: #f3f4f6; --sub: #9ca3af;
+      --border: rgba(255, 255, 255, 0.08); --board: #232c38; --cell: rgba(255, 255, 255, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+      background: var(--bg); color: var(--text); min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; padding: 20px 16px 40px;
+    }
+    .wrap { width: 100%; max-width: 440px; }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .back {
+      text-decoration: none; color: var(--sub); font-size: 14px; font-weight: 600;
+      padding: 6px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border);
+    }
+    .scores { display: flex; gap: 10px; }
+    .score-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 6px 14px; text-align: center; min-width: 82px;
+    }
+    .score-label { font-size: 11px; color: var(--sub); }
+    .score-val { font-size: 18px; font-weight: 800; }
+    .bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; }
+    .title { font-size: 26px; font-weight: 800; }
+    .btns { display: flex; gap: 8px; }
+    button {
+      border: none; border-radius: 10px; padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .btn-primary { background: #07c160; color: #fff; }
+    .btn-ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .board {
+      background: var(--board); border-radius: 18px; padding: 10px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+      aspect-ratio: 1; touch-action: none; position: relative;
+    }
+    .tile {
+      border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 28px; background: var(--cell); color: #776e65;
+      transition: transform 0.1s ease, background 0.12s ease; user-select: none;
+    }
+    .v2 { background: #eee4da; color: #776e65; }
+    .v4 { background: #ede0c8; color: #776e65; }
+    .v8 { background: #f2b179; color: #fff; }
+    .v16 { background: #f59563; color: #fff; }
+    .v32 { background: #f67c5f; color: #fff; }
+    .v64 { background: #f65e3b; color: #fff; }
+    .v128 { background: #edcf72; color: #fff; font-size: 24px; }
+    .v256 { background: #edcc61; color: #fff; font-size: 24px; }
+    .v512 { background: #edc850; color: #fff; font-size: 24px; }
+    .v1024 { background: #edc53f; color: #fff; font-size: 20px; }
+    .v2048 { background: #07c160; color: #fff; font-size: 20px; box-shadow: 0 0 18px rgba(7,193,96,0.5); }
+    .vbig { background: #111827; color: #fff; font-size: 18px; }
+    .overlay {
+      position: absolute; inset: 0; border-radius: 18px; background: rgba(15, 23, 42, 0.72);
+      color: #fff; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    }
+    .overlay.show { display: flex; }
+    .tip { text-align: center; font-size: 13px; color: var(--sub); margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="back" href="./">← 游戏大厅</a>
+      <div class="scores">
+        <div class="score-box"><div class="score-label">得分</div><div class="score-val" id="score">0</div></div>
+        <div class="score-box"><div class="score-label">最高分</div><div class="score-val" id="best">0</div></div>
+      </div>
+    </div>
+
+    <div class="bar">
+      <div class="title">2048</div>
+      <div class="btns">
+        <button class="btn-ghost" id="undoBtn">↩ 撤销</button>
+        <button class="btn-primary" id="newBtn">重新开始</button>
+      </div>
+    </div>
+
+    <div class="board" id="board">
+      <div class="overlay" id="overlay">
+        <h2 id="overTitle">游戏结束</h2>
+        <p id="overScore"></p>
+        <button class="btn-primary" id="retryBtn">再来一局</button>
+      </div>
+    </div>
+    <p class="tip">电脑用方向键 / WASD，手机直接在棋盘上滑动即可</p>
+  </div>
+
+  <script>
+    const theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+
+    let grid = [], score = 0, best = Number(localStorage.getItem('game_best_2048') || 0);
+    let prevState = null;
+
+    const boardEl = document.getElementById('board');
+    const scoreEl = document.getElementById('score');
+    const bestEl = document.getElementById('best');
+    const overlay = document.getElementById('overlay');
+
+    function init() {
+      grid = Array.from({ length: 4 }, () => [0, 0, 0, 0]);
+      score = 0; prevState = null;
+      addRandom(); addRandom();
+      overlay.classList.remove('show');
+      render();
+    }
+
+    function addRandom() {
+      const empty = [];
+      for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) if (!grid[r][c]) empty.push([r, c]);
+      if (!empty.length) return;
+      const [r, c] = empty[Math.floor(Math.random() * empty.length)];
+      grid[r][c] = Math.random() < 0.9 ? 2 : 4;
+    }
+
+    function slideRow(row) {
+      let arr = row.filter(v => v);
+      let gained = 0;
+      for (let i = 0; i < arr.length - 1; i++) {
+        if (arr[i] === arr[i + 1]) {
+          arr[i] *= 2; gained += arr[i]; arr.splice(i + 1, 1);
+        }
+      }
+      while (arr.length < 4) arr.push(0);
+      return { arr, gained };
+    }
+
+    function move(dir) {
+      const snapshot = grid.map(r => [...r]);
+      const oldScore = score;
+      let moved = false;
+
+      const getLine = i => {
+        if (dir === 'left') return [...grid[i]];
+        if (dir === 'right') return [...grid[i]].reverse();
+        if (dir === 'up') return [0, 1, 2, 3].map(r => grid[r][i]);
+        return [3, 2, 1, 0].map(r => grid[r][i]);
+      };
+      const setLine = (i, line) => {
+        if (dir === 'left') grid[i] = line;
+        else if (dir === 'right') grid[i] = [...line].reverse();
+        else if (dir === 'up') [0, 1, 2, 3].forEach((r, idx) => grid[r][i] = line[idx]);
+        else [3, 2, 1, 0].forEach((r, idx) => grid[r][i] = line[idx]);
+      };
+
+      for (let i = 0; i < 4; i++) {
+        const before = getLine(i);
+        const { arr, gained } = slideRow(before);
+        if (arr.some((v, idx) => v !== before[idx])) moved = true;
+        score += gained;
+        setLine(i, arr);
+      }
+
+      if (!moved) return;
+      prevState = { grid: snapshot, score: oldScore };
+      addRandom();
+      if (score > best) {
+        best = score;
+        localStorage.setItem('game_best_2048', String(best));
+      }
+      render();
+      if (isGameOver()) {
+        document.getElementById('overTitle').textContent = '没有可移动的步数了';
+        document.getElementById('overScore').textContent = `本局得分：${score}`;
+        overlay.classList.add('show');
+      }
+    }
+
+    function isGameOver() {
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 4; c++) {
+          if (!grid[r][c]) return false;
+          if (c < 3 && grid[r][c] === grid[r][c + 1]) return false;
+          if (r < 3 && grid[r][c] === grid[r + 1][c]) return false;
+        }
+      }
+      return true;
+    }
+
+    function render() {
+      scoreEl.textContent = score;
+      bestEl.textContent = best;
+      boardEl.querySelectorAll('.tile').forEach(el => el.remove());
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 4; c++) {
+          const val = grid[r][c];
+          const div = document.createElement('div');
+          const cls = val ? (val <= 2048 ? `v${val}` : 'vbig') : '';
+          div.className = `tile ${cls}`;
+          div.textContent = val || '';
+          boardEl.insertBefore(div, overlay);
+        }
+      }
+    }
+
+    document.getElementById('newBtn').onclick = init;
+    document.getElementById('retryBtn').onclick = init;
+    document.getElementById('undoBtn').onclick = () => {
+      if (!prevState) return;
+      grid = prevState.grid; score = prevState.score; prevState = null;
+      overlay.classList.remove('show');
+      render();
+    };
+
+    window.addEventListener('keydown', e => {
+      const map = { ArrowLeft: 'left', a: 'left', A: 'left', ArrowRight: 'right', d: 'right', D: 'right', ArrowUp: 'up', w: 'up', W: 'up', ArrowDown: 'down', s: 'down', S: 'down' };
+      if (map[e.key]) { e.preventDefault(); move(map[e.key]); }
+    });
+
+    let sx = 0, sy = 0;
+    boardEl.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    boardEl.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - sx;
+      const dy = e.changedTouches[0].clientY - sy;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+      if (Math.abs(dx) > Math.abs(dy)) move(dx > 0 ? 'right' : 'left');
+      else move(dy > 0 ? 'down' : 'up');
+    }, { passive: true });
+
+    init();
+  </script>
+</body>
+</html>

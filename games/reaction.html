@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>毫秒反应力挑战 · zhigang.cc</title>
+  <style>
+    :root { --bg: #f5f7fa; --surface: #ffffff; --text: #111827; --sub: #6b7280; --border: rgba(15,23,42,0.08); }
+    [data-theme="dark"] { --bg: #0b0f14; --surface: #141a22; --text: #f3f4f6; --sub: #9ca3af; --border: rgba(255,255,255,0.08); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+      background: var(--bg); color: var(--text); min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; padding: 20px 16px 40px;
+    }
+    .wrap { width: 100%; max-width: 520px; }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .back {
+      text-decoration: none; color: var(--sub); font-size: 14px; font-weight: 600;
+      padding: 6px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border);
+    }
+    .best-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 6px 14px; font-size: 13px; font-weight: 700; color: #07c160;
+    }
+    .stage {
+      height: 300px; border-radius: 24px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center; padding: 24px;
+      color: #fff; cursor: pointer; user-select: none; transition: background 0.12s;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.15);
+    }
+    .stage.idle { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+    .stage.waiting { background: linear-gradient(135deg, #dc2626, #b91c1c); }
+    .stage.ready { background: linear-gradient(135deg, #07c160, #059669); }
+    .stage.early { background: linear-gradient(135deg, #d97706, #b45309); }
+    .stage-icon { font-size: 46px; margin-bottom: 12px; }
+    .stage-title { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
+    .stage-sub { font-size: 14px; opacity: 0.9; }
+    .rounds {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 16px;
+    }
+    .round-pill {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 6px; text-align: center; font-size: 13px; font-weight: 700;
+    }
+    .round-pill span { display: block; font-size: 11px; color: var(--sub); font-weight: 500; margin-bottom: 2px; }
+    .summary {
+      margin-top: 18px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 20px; text-align: center; display: none;
+    }
+    .summary.show { display: block; }
+    .rank { font-size: 22px; font-weight: 800; color: #07c160; margin: 6px 0 10px; }
+    .reset-btn {
+      margin-top: 10px; border: none; border-radius: 12px; padding: 10px 22px;
+      background: #07c160; color: #fff; font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="back" href="./">← 游戏大厅</a>
+      <div class="best-box" id="bestBox">历史最佳：-</div>
+    </div>
+
+    <div class="stage idle" id="stage">
+      <div class="stage-icon" id="icon">⚡</div>
+      <div class="stage-title" id="title">点击开始测试</div>
+      <div class="stage-sub" id="sub">共 5 轮：变红时稳住，变绿瞬间立刻点击！</div>
+    </div>
+
+    <div class="rounds" id="rounds"></div>
+
+    <div class="summary" id="summary">
+      <div style="font-size:13px;color:var(--sub);">5 轮平均反应速度</div>
+      <div style="font-size:36px;font-weight:800;" id="avgText">0 ms</div>
+      <div class="rank" id="rankText"></div>
+      <button class="reset-btn" id="resetBtn">再测一轮</button>
+    </div>
+  </div>
+
+  <script>
+    const theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+
+    let state = 'idle'; // idle | waiting | ready | early | done
+    let records = [];
+    let timer = null;
+    let startAt = 0;
+    let best = Number(localStorage.getItem('game_best_reaction') || 0);
+
+    const stage = document.getElementById('stage');
+    const icon = document.getElementById('icon');
+    const title = document.getElementById('title');
+    const sub = document.getElementById('sub');
+    const roundsEl = document.getElementById('rounds');
+    const summaryEl = document.getElementById('summary');
+    const bestBox = document.getElementById('bestBox');
+
+    function updateBestUI() {
+      bestBox.textContent = best ? `历史最佳：${best} ms` : '历史最佳：-';
+    }
+
+    function renderRounds() {
+      roundsEl.innerHTML = [0, 1, 2, 3, 4].map(i => `
+        <div class="round-pill">
+          <span>第 ${i + 1} 轮</span>
+          ${records[i] ? records[i] + 'ms' : '-'}
+        </div>
+      `).join('');
+    }
+
+    function getRank(ms) {
+      if (ms < 180) return '🏆 职业电竞选手级';
+      if (ms < 220) return '🔥 超凡大师级';
+      if (ms < 260) return '⚡ 敏捷高手';
+      if (ms < 320) return '👍 正常人类平均水平';
+      return '🐢 略微犯困，喝口咖啡再来';
+    }
+
+    function startWaiting() {
+      state = 'waiting';
+      stage.className = 'stage waiting';
+      icon.textContent = '🔴';
+      title.textContent = '稳住，等变绿...';
+      sub.textContent = `第 ${records.length + 1} / 5 轮`;
+      const delay = 1400 + Math.random() * 2600;
+      timer = setTimeout(() => {
+        state = 'ready';
+        startAt = performance.now();
+        stage.className = 'stage ready';
+        icon.textContent = '🟢';
+        title.textContent = '点！现在点！';
+        sub.textContent = '拼手速的时刻到了';
+      }, delay);
+    }
+
+    function finishAll() {
+      state = 'done';
+      const avg = Math.round(records.reduce((a, b) => a + b, 0) / records.length);
+      if (!best || avg < best) {
+        best = avg;
+        localStorage.setItem('game_best_reaction', String(best));
+        updateBestUI();
+      }
+      stage.className = 'stage idle';
+      icon.textContent = '🎉';
+      title.textContent = `平均 ${avg} ms`;
+      sub.textContent = '点击这里或下方按钮重新挑战';
+      document.getElementById('avgText').textContent = `${avg} ms`;
+      document.getElementById('rankText').textContent = getRank(avg);
+      summaryEl.classList.add('show');
+    }
+
+    function resetAll() {
+      clearTimeout(timer);
+      records = [];
+      summaryEl.classList.remove('show');
+      renderRounds();
+      startWaiting();
+    }
+
+    stage.addEventListener('pointerdown', () => {
+      if (state === 'idle' || state === 'done') {
+        resetAll();
+      } else if (state === 'waiting') {
+        clearTimeout(timer);
+        state = 'early';
+        stage.className = 'stage early';
+        icon.textContent = '😅';
+        title.textContent = '点早了！抢跑无效';
+        sub.textContent = '点击重新开始这一轮';
+      } else if (state === 'early') {
+        startWaiting();
+      } else if (state === 'ready') {
+        const ms = Math.max(1, Math.round(performance.now() - startAt));
+        records.push(ms);
+        renderRounds();
+        if (records.length >= 5) {
+          finishAll();
+        } else {
+          state = 'early';
+          stage.className = 'stage idle';
+          icon.textContent = '⚡';
+          title.textContent = `${ms} ms`;
+          sub.textContent = `不错！点击继续第 ${records.length + 1} / 5 轮`;
+        }
+      }
+    });
+
+    document.getElementById('resetBtn').onclick = resetAll;
+    updateBestUI();
+    renderRounds();
+  </script>
+</body>
+</html>

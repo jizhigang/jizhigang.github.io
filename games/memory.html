@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>记忆翻牌配对 · zhigang.cc</title>
+  <style>
+    :root { --bg: #f5f7fa; --surface: #ffffff; --text: #111827; --sub: #6b7280; --border: rgba(15,23,42,0.08); }
+    [data-theme="dark"] { --bg: #0b0f14; --surface: #141a22; --text: #f3f4f6; --sub: #9ca3af; --border: rgba(255,255,255,0.08); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+      background: var(--bg); color: var(--text); min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; padding: 20px 16px 40px;
+    }
+    .wrap { width: 100%; max-width: 480px; }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .back {
+      text-decoration: none; color: var(--sub); font-size: 14px; font-weight: 600;
+      padding: 6px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border);
+    }
+    .stats { display: flex; gap: 10px; font-size: 13px; font-weight: 700; }
+    .stat { background: var(--surface); border: 1px solid var(--border); padding: 6px 12px; border-radius: 10px; }
+    .bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px; }
+    .diffs { display: flex; gap: 6px; }
+    .diff-btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--sub);
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .diff-btn.active { background: #07c160; color: #fff; border-color: #07c160; }
+    .grid { display: grid; gap: 10px; }
+    .card-cell {
+      aspect-ratio: 1; border-radius: 14px; border: 1px solid var(--border);
+      background: linear-gradient(135deg, #07c160, #0f766e); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 32px; cursor: pointer; user-select: none;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .card-cell.flipped, .card-cell.matched {
+      background: var(--surface); transform: rotateY(180deg);
+    }
+    .card-cell.matched { border-color: #07c160; box-shadow: 0 0 0 2px rgba(7,193,96,0.22); }
+    .card-face { transform: rotateY(180deg); }
+    .win-box {
+      margin-top: 18px; background: var(--surface); border: 1px solid #07c160;
+      border-radius: 16px; padding: 18px; text-align: center; display: none;
+    }
+    .win-box.show { display: block; }
+    .btn-primary {
+      margin-top: 10px; border: none; background: #07c160; color: #fff;
+      padding: 8px 18px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="back" href="./">← 游戏大厅</a>
+      <div class="stats">
+        <div class="stat">步数 <span id="moves">0</span></div>
+        <div class="stat">用时 <span id="secs">0</span>s</div>
+      </div>
+    </div>
+
+    <div class="bar">
+      <div class="diffs">
+        <button class="diff-btn" data-pairs="6" data-cols="4">简单 4×3</button>
+        <button class="diff-btn active" data-pairs="8" data-cols="4">标准 4×4</button>
+        <button class="diff-btn" data-pairs="12" data-cols="4">困难 4×6</button>
+      </div>
+      <button class="btn-primary" style="margin:0;" id="restartBtn">重开</button>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <div class="win-box" id="winBox">
+      <h3>🎉 全部配对成功！</h3>
+      <p id="winDesc" style="font-size:14px;color:var(--sub);margin-top:6px;"></p>
+      <button class="btn-primary" id="againBtn">再来一局</button>
+    </div>
+  </div>
+
+  <script>
+    const theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+
+    const ICONS = ['🚀','🦊','🍉','🎧','⚡','🌙','🎯','🧩','🐱','🔥','💎','🌵'];
+    let pairs = 8, cols = 4, deck = [], opened = [], locked = false, moves = 0, secs = 0, matched = 0, timer = null;
+
+    const gridEl = document.getElementById('grid');
+    const winBox = document.getElementById('winBox');
+
+    function init() {
+      clearInterval(timer); timer = null;
+      opened = []; locked = false; moves = 0; secs = 0; matched = 0;
+      document.getElementById('moves').textContent = 0;
+      document.getElementById('secs').textContent = 0;
+      winBox.classList.remove('show');
+
+      const chosen = ICONS.slice(0, pairs);
+      deck = [...chosen, ...chosen].sort(() => Math.random() - 0.5).map((icon, idx) => ({
+        id: idx, icon, flipped: false, matched: false
+      }));
+      gridEl.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+      render();
+    }
+
+    function render() {
+      gridEl.innerHTML = deck.map((c, idx) => `
+        <div class="card-cell ${c.flipped ? 'flipped' : ''} ${c.matched ? 'matched' : ''}" data-idx="${idx}">
+          ${c.flipped || c.matched ? `<span class="card-face">${c.icon}</span>` : '<span style="font-size:18px;opacity:0.75;">?</span>'}
+        </div>
+      `).join('');
+      gridEl.querySelectorAll('.card-cell').forEach(el => {
+        el.onclick = () => flip(Number(el.dataset.idx));
+      });
+    }
+
+    function flip(idx) {
+      if (locked) return;
+      const card = deck[idx];
+      if (card.flipped || card.matched) return;
+      if (!timer) timer = setInterval(() => { secs++; document.getElementById('secs').textContent = secs; }, 1000);
+
+      card.flipped = true;
+      opened.push(card);
+      render();
+
+      if (opened.length === 2) {
+        moves++;
+        document.getElementById('moves').textContent = moves;
+        const [a, b] = opened;
+        if (a.icon === b.icon) {
+          a.matched = b.matched = true;
+          matched++;
+          opened = [];
+          render();
+          if (matched === pairs) {
+            clearInterval(timer);
+            const best = Number(localStorage.getItem('game_best_memory') || 0);
+            if (pairs === 8 && (!best || moves < best)) {
+              localStorage.setItem('game_best_memory', String(moves));
+            }
+            document.getElementById('winDesc').textContent = `共用了 ${moves} 步，耗时 ${secs} 秒！`;
+            winBox.classList.add('show');
+          }
+        } else {
+          locked = true;
+          setTimeout(() => {
+            a.flipped = b.flipped = false;
+            opened = []; locked = false;
+            render();
+          }, 620);
+        }
+      }
+    }
+
+    document.querySelectorAll('.diff-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        pairs = Number(btn.dataset.pairs);
+        cols = Number(btn.dataset.cols);
+        init();
+      };
+    });
+    document.getElementById('restartBtn').onclick = init;
+    document.getElementById('againBtn').onclick = init;
+    init();
+  </script>
+</body>
+</html>
