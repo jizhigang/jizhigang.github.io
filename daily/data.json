@@ -1,53 +1,59 @@
 {
-  "updatedAt": "2026-12-19 23:15",
+  "updatedAt": "2026-12-19 23:20",
   "issues": [
     {
       "date": "2026-12-19",
       "issueNo": 1,
-      "title": "世界 AI 合作组织上海启动运行；前沿模型与后台 Agent 加速演进",
-      "summary": "本期聚焦 2026 年 12 月中下旬 AI 领域 6 条高价值动态：涵盖全球 AI 治理里程碑、国产与国际旗舰模型评测及发布、实时语音与后台 Agent 工具进化。",
+      "title": "科技巨头联合加速后量子加密迁移；GPT-6.3 持久模式与全球 Agent 开源爆发",
+      "summary": "本期聚焦全球 AI 领域 6 条高信噪比动态：涵盖 OpenAI/Anthropic/Google 等联合安全声明、旗舰模型与 24 小时持久 Agent、NVIDIA/Amazon 开源布局、40 亿美元重磅融资及国内头部模型进展。",
       "items": [
         {
-          "category": "行业治理",
-          "headline": "世界人工智能合作组织在上海正式投入实体化运行",
-          "detail": "12 月 19 日，世界人工智能合作组织理事会全体会议在上海举行，标志着全球首个政府间主导的 AI 合作组织正式进入实体化运行阶段，各方围绕安全可控的技术护栏、算力与数据鸿沟弥合展开协同。",
-          "takeaway": "AI 治理正从“框架倡议”走向常态化国际协作，合规与安全能力将成为未来 AI 产品出海和落地的重要门槛。",
-          "source": "央视新闻 / 外交部"
-        },
-        {
-          "category": "模型动态",
-          "headline": "信通院发布 12 月「方升」大模型评测：综合能力年度提升超 30%",
-          "detail": "中国信通院最新评测显示，头部模型已具备“博士级问题求解能力”。榜单前列涵盖 Claude Fable 5.2、GPT-6.2 Astra 等国际模型，国产阵营中 MiniMax M4 跻身前十，Kimi K3.1 Pro 与 Qwen4-Max 亦表现亮眼，开源模型平均吞吐速率实现翻倍。",
-          "takeaway": "开源与国产大模型推理速度与性价比持续跃升，个人开发者用极低成本就能接入接近第一梯队的能力。",
-          "source": "中国信通院评测汇总"
-        },
-        {
-          "category": "模型动态",
-          "headline": "DeepSeek-V4.1-Flash 与 Amazon Ergo 密集登场，主打极速推理与代码 Agent",
-          "detail": "12 月中旬 DeepSeek 推出低延迟推理版本 DeepSeek-V4.1-Flash，聚焦高响应编码与逻辑任务；同期亚马逊发布面向开发者工作流和终端任务的开源权重编程模型 Ergo。",
-          "takeaway": "“更快、更省、更擅长调工具写代码”正在成为开发者选型新标准，非常适合用来搭建个人服务端 Agent。",
-          "source": "行业媒体综合"
-        },
-        {
-          "category": "产品与工具",
-          "headline": "AI 应用全面转向「后台主动型 Agent」与实时语音交互",
-          "detail": "OpenAI 向更多用户扩展后台持续运行的任务型助手；Google 也在 Gemini 应用与 AI Studio 持续拓展 Gemini 4 Live 低延迟实时语音与同声翻译能力，面向语音优先应用优化开发者 API。",
-          "takeaway": "从“一问一答聊天框”升级为“后台自动跑任务 + 实时语音交互”，是 2027 年个人工具产品最值得切入的体验红利。",
-          "source": "产品发布动态"
-        },
-        {
+          "region": "🌍 全球安全",
           "category": "前沿观察",
-          "headline": "OpenAI 研究提醒：科研与编码 Agent 自主决策量短期激增",
-          "detail": "OpenAI 中旬发布的研究报告指出，内部科研与代码 Agent 自主做出的实验设计决策在数月内增长数倍，部分复杂底层修改已开始考验人类团队的实时可解释与审计能力。",
-          "takeaway": "在给自己的服务端 Agent 开放执行权限时，务必做好“最小权限 + 关键操作人工确认 + 日志审计”。",
-          "source": "36氪 / 行业报道"
+          "headline": "OpenAI、Anthropic、Google、Meta 等科技巨头联合呼吁加速「后量子密码」迁移",
+          "detail": "OpenAI 与 Anthropic 研究人员在测试未发布前沿模型时，发现传统互联网加密算法存在底层数学弱点。随后美欧多家科技巨头（含微软、苹果、亚马逊、Oracle）配合美国国安局（NSA）联合发声，呼吁全行业加快向 NIST 后量子加密（PQC）标准迁移，并承诺提前推进内部改造。",
+          "takeaway": "前沿 AI 的数学推理能力已开始实质性倒逼底层网络安全标准升级，企业基础设施将迎来新一轮加密体系更新。",
+          "source": "OpenAI / Anthropic / The Guardian"
         },
         {
-          "category": "具身智能",
-          "headline": "人形机器人借极限场景测试检验“大小脑”全链路协同",
-          "detail": "近期举办的北京人形全球生态大会显示，人形机器人产业链正从实验室展示转向马拉松等长距离复杂环境极限测试，重点验证关节稳定性、环境感知与大模型决策的协同能力。",
-          "takeaway": "多模态大模型与硬件控制的结合正进入工程化验证深水区，未来几年将逐步向工业和家庭场景渗透。",
-          "source": "生态大会公开报道"
+          "region": "🇺🇸 硅谷前沿",
+          "category": "模型动态",
+          "headline": "OpenAI 推出 GPT-6.3 Astra 持久模式；Google 持续拓展 Gemini 4 Live 实时语音",
+          "detail": "OpenAI 旗舰模型 GPT-6.3 Astra 引入可自主连续执行复杂任务超过 24 小时的「Persistent Mode」，并将对话与后台任务能力融合；同期 Google 在 Gemini 应用、Meet 与 AI Studio 持续强化 Gemini 4 Live 低延迟实时语音对话与同声翻译 API。",
+          "takeaway": "全球头部产品的演进方向高度一致：从“被动聊天框”迈向“长程后台自主执行 + 实时自然语音交互”。",
+          "source": "海外科技媒体综合"
+        },
+        {
+          "region": "🌐 开源生态",
+          "category": "开源生态",
+          "headline": "GitHub AI 榜全面转向 Agent 框架；NVIDIA 开源 Nemotron 3.5，Amazon 发布 Ergo",
+          "detail": "近期 GitHub Trending 已被个人与多 Agent 框架（如 openclaw、NousResearch/hermes-agent）及 Agent 安全护栏工具霸榜。大厂侧，NVIDIA 开源专注超低延迟路由决策的 Nemotron 3.5 Decision 8B，Amazon 发布面向代码与终端任务的开放权重模型 Ergo。",
+          "takeaway": "开源社区重心已从“卷单模型刷榜”彻底转向“个人常驻 Agent、跨会话记忆与工程护栏”。",
+          "source": "GitHub Trending / NVIDIA / AWS"
+        },
+        {
+          "region": "🇺🇸 全球资本",
+          "category": "产业资本",
+          "headline": "Databricks 完成 40 亿美元融资，估值飙升至 2360 亿美元",
+          "detail": "依托“开源数据底座 + 企业级 AI 架构”的双轮驱动，Databricks 拿下了 40 亿美元重磅战略融资。同时，海外早期风投正密集押注垂直工作流自动化、模型路由网关，以及面向开源 AI 独立开发者的专项资助计划。",
+          "takeaway": "资本最买单的不是套壳聊天应用，而是能把数据、多模型调度和真实业务流程打通的基础设施。",
+          "source": "Databricks 官方公告"
+        },
+        {
+          "region": "🇨🇳 国产出海",
+          "category": "模型动态",
+          "headline": "DeepSeek-V4.1-Flash 登陆海外推理平台；MiniMax M4 与 Qwen4 表现亮眼",
+          "detail": "DeepSeek 推出低延迟编码与逻辑版本 DeepSeek-V4.1-Flash 并接入 Fireworks AI 等海外高速推理平台；同期发布的 12 月权威评测中，MiniMax M4（支持百万级上下文）、Kimi K3.1 Pro 与 Qwen4-Max 持续缩小与国际顶尖闭源模型的差距，开源推理吞吐量同比翻倍。",
+          "takeaway": "高性价比国产模型已成为全球开发者搭建个人 Agent 和高频 API 服务的首选之一。",
+          "source": "LLM-Stats / 中国信通院"
+        },
+        {
+          "region": "🌍 国际治理",
+          "category": "行业治理",
+          "headline": "世界人工智能合作组织上海正式投入实体化运行；美欧同步收紧安全审计节点",
+          "detail": "12 月 19 日，全球首个政府间主导的世界人工智能合作组织（WAICO）理事会全体会议在上海召开并进入实体化运行；与此同时，白宫也对 NVIDIA、Google、Meta、OpenAI 等头部企业明确了新的内部安全控制与独立审计里程碑。",
+          "takeaway": "全球 AI 监管进入“实质落地期”，合规、安全审计与可追溯性正在成为硬指标。",
+          "source": "新华社 / 国际媒体综合"
         }
       ]
     }
