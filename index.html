@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zhigang · 个人主页</title>
+  <meta name="description" content="纪志刚（Zhigang）的个人主页与作品展示 · zhigang.cc" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2307c160'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='44' font-family='sans-serif' font-weight='700'>ZG</text></svg>" />
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --surface: #ffffff;
+      --surface-soft: #f0f3f7;
+      --text: #111827;
+      --text-secondary: #5b6472;
+      --border: rgba(15, 23, 42, 0.08);
+      --accent: #07c160;
+      --accent-soft: rgba(7, 193, 96, 0.12);
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --radius: 22px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b0f14;
+      --surface: #141a22;
+      --surface-soft: #1b2430;
+      --text: #f3f4f6;
+      --text-secondary: #9ca3af;
+      --border: rgba(255, 255, 255, 0.08);
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.16);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "SF Pro Display", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* 顶部导航 */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 5px var(--accent-soft);
+    }
+
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    /* Bento 网格 */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(7, 193, 96, 0.3);
+    }
+
+    /* Hero 卡片 */
+    .hero {
+      grid-column: span 8;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .hero-head {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #07c160 0%, #059669 100%);
+      color: #ffffff;
+      font-size: 26px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 10px 24px rgba(7, 193, 96, 0.28);
+    }
+
+    .hero-title {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .hero-sub {
+      color: var(--text-secondary);
+      font-size: 15px;
+      margin-top: 4px;
+    }
+
+    .hero-desc {
+      color: var(--text-secondary);
+      font-size: 15px;
+      max-width: 540px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+
+    /* 状态卡片 */
+    .status-card {
+      grid-column: span 4;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      background: linear-gradient(155deg, #07c160 0%, #0f766e 100%);
+      color: #ffffff;
+      border: none;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      width: fit-content;
+    }
+
+    .clock {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .date-text {
+      font-size: 13px;
+      opacity: 0.88;
+      margin-top: 6px;
+    }
+
+    .status-foot {
+      font-size: 13px;
+      opacity: 0.9;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 14px;
+    }
+
+    /* 项目区标题 */
+    .section-card {
+      grid-column: span 12;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .section-note {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .project-item {
+      background: var(--surface-soft);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.2s ease;
+    }
+
+    .project-item:hover {
+      transform: translateY(-3px);
+    }
+
+    .project-icon {
+      font-size: 26px;
+      margin-bottom: 8px;
+    }
+
+    .project-name {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .project-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    /* 技能与联系 */
+    .skills-card {
+      grid-column: span 7;
+    }
+
+    .contact-card {
+      grid-column: span 5;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .skill-chip {
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      text-decoration: none;
+      color: var(--text);
+      font-size: 14px;
+      cursor: pointer;
+      border: none;
+      width: 100%;
+    }
+
+    .contact-item span:last-child {
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 32px;
+      transform: translateX(-50%) translateY(20px);
+      background: #111827;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      .hero,
+      .status-card,
+      .skills-card,
+      .contact-card {
+        grid-column: span 12;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-title {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>zhigang.cc</span>
+      </div>
+      <button class="theme-btn" id="themeToggle" aria-label="切换主题">
+        <span id="themeIcon">🌙</span>
+        <span id="themeLabel">深色模式</span>
+      </button>
+    </header>
+
+    <main class="bento">
+      <!-- 个人简介 -->
+      <section class="card hero">
+        <div>
+          <div class="hero-head">
+            <div class="avatar">ZG</div>
+            <div>
+              <h1 class="hero-title">你好，我是纪志刚</h1>
+              <p class="hero-sub">独立开发者 · 效率工具探索者</p>
+            </div>
+          </div>
+          <p class="hero-desc" style="margin-top: 18px;">
+            欢迎来到我的个人空间。这里记录我正在折腾的小程序、Web 工具与技术实践——把想法做成真正能用、好用的小产品。
+          </p>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/jizhigang" target="_blank" rel="noopener">
+            GitHub 主页 ↗
+          </a>
+          <button class="btn btn-secondary" id="copyEmailBtn">
+            复制联系邮箱
+          </button>
+        </div>
+      </section>
+
+      <!-- 实时状态卡片 -->
+      <section class="card status-card">
+        <div class="status-pill">
+          <span>●</span>
+          <span id="greetingText">欢迎访问</span>
+        </div>
+        <div>
+          <div class="clock" id="clockText">--:--</div>
+          <div class="date-text" id="dateText">加载中...</div>
+        </div>
+        <div class="status-foot">
+          🚀 当前域名已成功部署并运行在 GitHub Pages
+        </div>
+      </section>
+
+      <!-- 项目与作品 -->
+      <section class="card section-card">
+        <div class="section-head">
+          <h2 class="section-title">项目与实践</h2>
+          <span class="section-note">持续更新中</span>
+        </div>
+        <div class="projects-grid">
+          <article class="project-item">
+            <div>
+              <div class="project-icon">🧩</div>
+              <div class="project-name">轻享工具箱小程序</div>
+              <p class="project-desc">集成了番茄专注钟、本地待办清单、日常决策抽签与微信原生能力体验的轻量微信小程序。</p>
+            </div>
+            <div class="tags">
+              <span class="tag">微信小程序</span>
+              <span class="tag">JavaScript</span>
+            </div>
+          </article>
+
+          <article class="project-item">
+            <div>
+              <div class="project-icon">🌐</div>
+              <div class="project-name">zhigang.cc 个人主页</div>
+              <p class="project-desc">零依赖、响应式 Bento 风格个人站，支持明暗主题自动切换与全自动 HTTPS 部署。</p>
+            </div>
+            <div class="tags">
+              <span class="tag">HTML/CSS</span>
+              <span class="tag">GitHub Pages</span>
+            </div>
+          </article>
+
+          <article class="project-item">
+            <div>
+              <div class="project-icon">✨</div>
+              <div class="project-name">更多想法孵化中</div>
+              <p class="project-desc">正在探索 AI 辅助开发、个人效率工具与全栈服务部署，敬请期待下一个作品。</p>
+            </div>
+            <div class="tags">
+              <span class="tag">AI 工具</span>
+              <span class="tag">Coming Soon</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 关注方向 -->
+      <section class="card skills-card">
+        <h2 class="section-title">技术栈与兴趣方向</h2>
+        <div class="skill-list">
+          <span class="skill-chip">微信小程序</span>
+          <span class="skill-chip">移动端开发</span>
+          <span class="skill-chip">Web 前端</span>
+          <span class="skill-chip">AI 辅助编程</span>
+          <span class="skill-chip">效率工具</span>
+          <span class="skill-chip">云端部署</span>
+        </div>
+      </section>
+
+      <!-- 联系方式 -->
+      <section class="card contact-card">
+        <h2 class="section-title">找到我</h2>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <a class="contact-item" href="https://github.com/jizhigang" target="_blank" rel="noopener">
+            <span>GitHub</span>
+            <span>@jizhigang ↗</span>
+          </a>
+          <button class="contact-item" id="copyEmailRow">
+            <span>Email</span>
+            <span>1196581160@qq.com</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © <span id="yearText">2026</span> Zhigang · Built with ❤️ on zhigang.cc
+    </footer>
+  </div>
+
+  <div class="toast" id="toast">已复制到剪贴板</div>
+
+  <script>
+    // 主题切换
+    const root = document.documentElement;
+    const toggleBtn = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeLabel = document.getElementById('themeLabel');
+
+    function applyTheme(theme) {
+      root.setAttribute('data-theme', theme);
+      if (theme === 'dark') {
+        themeIcon.textContent = '☀️';
+        themeLabel.textContent = '浅色模式';
+      } else {
+        themeIcon.textContent = '🌙';
+        themeLabel.textContent = '深色模式';
+      }
+    }
+
+    const savedTheme = localStorage.getItem('theme') ||
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    applyTheme(savedTheme);
+
+    toggleBtn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('theme', next);
+      applyTheme(next);
+    });
+
+    // 实时时钟与问候
+    function updateClock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      document.getElementById('clockText').textContent = `${hh}:${mm}`;
+
+      const weeks = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+      document.getElementById('dateText').textContent =
+        `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日 · ${weeks[now.getDay()]}`;
+      document.getElementById('yearText').textContent = now.getFullYear();
+
+      const h = now.getHours();
+      let greet = '晚上好';
+      if (h < 6) greet = '夜深了，早点休息';
+      else if (h < 12) greet = '早上好';
+      else if (h < 14) greet = '中午好';
+      else if (h < 18) greet = '下午好';
+      document.getElementById('greetingText').textContent = greet;
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000 * 15);
+
+    // 复制邮箱
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2000);
+    }
+
+    function copyEmail() {
+      const email = '1196581160@qq.com';
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(email).then(() => showToast('已复制邮箱：' + email));
+      } else {
+        showToast('邮箱：' + email);
+      }
+    }
+
+    document.getElementById('copyEmailBtn').addEventListener('click', copyEmail);
+    document.getElementById('copyEmailRow').addEventListener('click', copyEmail);
+  </script>
+</body>
+</html>
