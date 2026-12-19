@@ -1,0 +1,39 @@
+name: Daily AI News Publisher
+
+on:
+  schedule:
+    # 每天北京时间 08:00（UTC 00:00）自动执行
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Generate daily AI briefing
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/generate-daily.mjs
+
+      - name: Commit and push if updated
+        run: |
+          if [ -n "$(git status --porcelain daily/data.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add daily/data.json
+            git commit -m "chore(daily): publish AI daily briefing $(TZ=Asia/Shanghai date +%F)"
+            git push
+          else
+            echo "No changes to commit."
+          fi

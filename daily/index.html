@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 每日早报 · zhigang.cc</title>
+  <meta name="description" content="由 AI 辅助整理的高信噪比每日 AI 前沿动态、模型发布与开发者工具简报 · zhigang.cc" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2307c160'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='44' font-family='sans-serif' font-weight='700'>ZG</text></svg>" />
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --surface: #ffffff;
+      --surface-soft: #f0f3f7;
+      --text: #111827;
+      --text-secondary: #5b6472;
+      --border: rgba(15, 23, 42, 0.08);
+      --accent: #07c160;
+      --accent-soft: rgba(7, 193, 96, 0.12);
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --radius: 20px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b0f14;
+      --surface: #141a22;
+      --surface-soft: #1b2430;
+      --text: #f3f4f6;
+      --text-secondary: #9ca3af;
+      --border: rgba(255, 255, 255, 0.08);
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.16);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "SF Pro Display", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 28px 20px 72px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      gap: 12px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .back-link:hover { color: var(--accent); }
+
+    .brand {
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .banner {
+      background: linear-gradient(135deg, #07c160 0%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: 24px;
+      padding: 28px;
+      margin-bottom: 22px;
+      box-shadow: 0 14px 32px rgba(7, 193, 96, 0.22);
+    }
+
+    .banner-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      opacity: 0.92;
+    }
+
+    .issue-pill {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .banner h1 {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .banner p {
+      font-size: 14px;
+      opacity: 0.92;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .actions-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .issue-select {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    .copy-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover { opacity: 0.88; }
+
+    .news-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .news-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .news-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .cat-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .source-text {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .news-headline {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+
+    .news-detail {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .takeaway {
+      background: var(--surface-soft);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .takeaway strong { color: var(--accent); }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 32px;
+      transform: translateX(-50%) translateY(20px);
+      background: #111827;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .banner h1 { font-size: 22px; }
+      .news-card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="nav-left">
+        <a class="back-link" href="/">← 返回主页</a>
+        <span class="brand">AI 每日早报</span>
+      </div>
+      <button class="theme-btn" id="themeToggle">
+        <span id="themeIcon">🌙</span>
+        <span id="themeLabel">深色模式</span>
+      </button>
+    </header>
+
+    <section class="banner">
+      <div class="banner-meta">
+        <span class="issue-pill" id="issueBadge">第 1 期</span>
+        <span id="issueDate">加载中...</span>
+      </div>
+      <h1 id="issueTitle">正在加载最新 AI 早报...</h1>
+      <p id="issueSummary"></p>
+    </section>
+
+    <div class="toolbar">
+      <div class="chips" id="categoryChips"></div>
+      <div class="actions-right">
+        <select class="issue-select" id="issueSelect" aria-label="选择历史期数"></select>
+        <button class="copy-btn" id="copyPostBtn">📋 复制公众号文案</button>
+      </div>
+    </div>
+
+    <main class="news-list" id="newsList"></main>
+
+    <footer>
+      zhigang.cc · AI 每日早报 · 由 Gemini 辅助整理
+    </footer>
+  </div>
+
+  <div class="toast" id="toast">已复制</div>
+
+  <script>
+    const root = document.documentElement;
+    const toggleBtn = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeLabel = document.getElementById('themeLabel');
+
+    function applyTheme(theme) {
+      root.setAttribute('data-theme', theme);
+      themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
+      themeLabel.textContent = theme === 'dark' ? '浅色模式' : '深色模式';
+    }
+
+    const savedTheme = localStorage.getItem('theme') ||
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    applyTheme(savedTheme);
+
+    toggleBtn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('theme', next);
+      applyTheme(next);
+    });
+
+    let allIssues = [];
+    let currentIssue = null;
+    let activeCategory = '全部';
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function renderIssue(issue) {
+      currentIssue = issue;
+      document.getElementById('issueBadge').textContent = `第 ${issue.issueNo} 期`;
+      document.getElementById('issueDate').textContent = issue.date;
+      document.getElementById('issueTitle').textContent = issue.title;
+      document.getElementById('issueSummary').textContent = issue.summary;
+
+      const cats = ['全部', ...new Set(issue.items.map(i => i.category))];
+      if (!cats.includes(activeCategory)) activeCategory = '全部';
+
+      const chipsEl = document.getElementById('categoryChips');
+      chipsEl.innerHTML = '';
+      cats.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.className = 'chip' + (cat === activeCategory ? ' active' : '');
+        btn.textContent = cat;
+        btn.onclick = () => {
+          activeCategory = cat;
+          renderIssue(currentIssue);
+        };
+        chipsEl.appendChild(btn);
+      });
+
+      const listEl = document.getElementById('newsList');
+      const filtered = activeCategory === '全部'
+        ? issue.items
+        : issue.items.filter(i => i.category === activeCategory);
+
+      listEl.innerHTML = filtered.map((item, idx) => `
+        <article class="news-card">
+          <div class="news-top">
+            <span class="cat-tag">${item.category}</span>
+            <span class="source-text">来源：${item.source}</span>
+          </div>
+          <h2 class="news-headline">${idx + 1}. ${item.headline}</h2>
+          <p class="news-detail">${item.detail}</p>
+          <div class="takeaway"><strong>💡 一句话洞察：</strong>${item.takeaway}</div>
+        </article>
+      `).join('');
+    }
+
+    function copyForWeChat() {
+      if (!currentIssue) return;
+      const lines = [
+        `【AI 每日早报 · 第 ${currentIssue.issueNo} 期 | ${currentIssue.date}】`,
+        currentIssue.title,
+        '',
+        currentIssue.summary,
+        ''
+      ];
+      currentIssue.items.forEach((item, idx) => {
+        lines.push(`${idx + 1}. [${item.category}] ${item.headline}`);
+        lines.push(item.detail);
+        lines.push(`💡 一句话洞察：${item.takeaway}`);
+        lines.push('');
+      });
+      lines.push('完整阅读与往期归档：https://zhigang.cc/daily/');
+      const text = lines.join('\n');
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('已复制公众号/小红书排版文案');
+      });
+    }
+
+    document.getElementById('copyPostBtn').addEventListener('click', copyForWeChat);
+
+    fetch('./data.json?t=' + Date.now())
+      .then(r => r.json())
+      .then(data => {
+        allIssues = data.issues || [];
+        const selectEl = document.getElementById('issueSelect');
+        selectEl.innerHTML = allIssues.map((iss, i) =>
+          `<option value="${i}">第 ${iss.issueNo} 期 · ${iss.date}</option>`
+        ).join('');
+        selectEl.onchange = e => {
+          activeCategory = '全部';
+          renderIssue(allIssues[Number(e.target.value)]);
+        };
+        if (allIssues.length > 0) renderIssue(allIssues[0]);
+      })
+      .catch(() => {
+        document.getElementById('issueTitle').textContent = '早报数据加载失败，请稍后刷新重试';
+      });
+  </script>
+</body>
+</html>
