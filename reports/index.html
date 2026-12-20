@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub AI 开源深度周报 · zhigang.cc</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2307c160'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='44' font-family='sans-serif' font-weight='700'>ZG</text></svg>" />
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #111827;
+      --sub: #525d6b;
+      --muted: #8b95a5;
+      --border: rgba(15, 23, 42, 0.08);
+      --accent: #07c160;
+      --accent-dark: #059669;
+      --accent-soft: rgba(7, 193, 96, 0.11);
+      --amber-soft: rgba(245, 158, 11, 0.12);
+      --amber: #d97706;
+      --shadow: 0 8px 28px rgba(15, 23, 42, 0.05);
+    }
+    [data-theme="dark"] {
+      --bg: #0b0f14;
+      --surface: #141a22;
+      --surface-soft: #1a222d;
+      --text: #f3f4f6;
+      --sub: #a3aebf;
+      --muted: #6b7687;
+      --border: rgba(255, 255, 255, 0.08);
+      --accent: #10b981;
+      --accent-dark: #34d399;
+      --accent-soft: rgba(16, 185, 129, 0.16);
+      --amber-soft: rgba(245, 158, 11, 0.18);
+      --amber: #fbbf24;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "SF Pro Text", "Helvetica Neue", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.72;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    [data-theme="dark"] .topbar { background: rgba(20, 26, 34, 0.86); }
+    .topbar-inner {
+      max-width: 1260px; margin: 0 auto; padding: 12px 22px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; }
+    .back-link {
+      text-decoration: none; color: var(--sub); font-size: 13px; font-weight: 600;
+      padding: 6px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border);
+    }
+    .back-link:hover { color: var(--accent-dark); border-color: var(--accent); }
+    .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    select {
+      padding: 7px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: 13px; font-weight: 600;
+    }
+    .btn {
+      padding: 7px 13px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: 13px; font-weight: 600;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent-dark); }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-primary:hover { color: #fff; opacity: 0.9; }
+
+    .layout {
+      max-width: 1260px; margin: 0 auto; padding: 24px 22px 72px;
+      display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 26px; align-items: start;
+    }
+
+    .sidebar {
+      position: sticky; top: 74px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 18px 16px; box-shadow: var(--shadow);
+      max-height: calc(100vh - 96px); overflow-y: auto;
+    }
+    .toc-sec { margin-bottom: 16px; }
+    .toc-sec:last-child { margin-bottom: 0; }
+    .toc-sec-title {
+      font-size: 12px; font-weight: 800; color: var(--muted);
+      letter-spacing: 0.02em; margin-bottom: 8px; padding: 0 8px;
+    }
+    .toc-link {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      text-decoration: none; color: var(--sub); font-size: 13px;
+      padding: 7px 10px; border-radius: 10px; transition: background 0.15s, color 0.15s;
+    }
+    .toc-link:hover { background: var(--surface-soft); color: var(--accent-dark); }
+    .toc-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+    .toc-stat { font-size: 11px; color: var(--accent-dark); font-weight: 700; flex-shrink: 0; }
+
+    .hero {
+      background: linear-gradient(135deg, #07c160 0%, #0f766e 100%);
+      color: #fff; border-radius: 24px; padding: 28px 30px; margin-bottom: 24px;
+      box-shadow: 0 14px 32px rgba(7, 193, 96, 0.2);
+    }
+    .hero-meta { font-size: 12px; opacity: 0.9; margin-bottom: 8px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero h1 { font-size: 26px; font-weight: 800; margin-bottom: 12px; }
+    .trend-box {
+      background: rgba(255, 255, 255, 0.15); border-radius: 14px; padding: 14px 18px;
+      font-size: 14px; line-height: 1.7;
+    }
+
+    .section-head {
+      margin: 30px 0 16px; display: flex; align-items: baseline; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px; border-bottom: 2px solid var(--accent-soft); padding-bottom: 10px;
+    }
+    .section-head h2 { font-size: 20px; font-weight: 800; }
+    .section-head span { font-size: 13px; color: var(--muted); }
+
+    .overview-table {
+      width: 100%; border-collapse: collapse; margin-bottom: 20px;
+      background: var(--surface); border-radius: 16px; overflow: hidden;
+      border: 1px solid var(--border); font-size: 13px;
+    }
+    .overview-table th, .overview-table td {
+      padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border);
+    }
+    .overview-table th { background: var(--surface-soft); font-weight: 700; color: var(--sub); white-space: nowrap; }
+    .overview-table tr:last-child td { border-bottom: none; }
+    .overview-table a { color: var(--accent-dark); text-decoration: none; font-weight: 700; }
+    .overview-table a:hover { text-decoration: underline; }
+
+    .proj-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 24px 26px; margin-bottom: 18px; box-shadow: var(--shadow);
+      scroll-margin-top: 84px;
+    }
+    .proj-top {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 14px;
+      margin-bottom: 12px; flex-wrap: wrap;
+    }
+    .proj-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .rank-num {
+      width: 28px; height: 28px; border-radius: 9px; background: var(--accent);
+      color: #fff; font-weight: 800; font-size: 14px;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .proj-link { font-size: 19px; font-weight: 800; color: var(--text); text-decoration: none; }
+    .proj-link:hover { color: var(--accent-dark); }
+    .badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: var(--surface-soft); color: var(--sub); border: 1px solid var(--border);
+    }
+    .pill.star { background: var(--accent-soft); color: var(--accent-dark); border-color: transparent; }
+    .pill.hot { background: var(--amber-soft); color: var(--amber); border-color: transparent; }
+
+    .tagline { font-size: 15px; font-weight: 700; color: var(--accent-dark); margin-bottom: 12px; }
+    .hl-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .hl-chip {
+      font-size: 12px; padding: 3px 10px; border-radius: 8px;
+      background: var(--surface-soft); color: var(--sub); font-weight: 600;
+    }
+
+    .detail-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 14px; }
+    .detail-cell { background: var(--surface-soft); border-radius: 14px; padding: 14px 16px; }
+    .detail-label {
+      font-size: 12px; font-weight: 800; color: var(--muted); margin-bottom: 6px;
+      letter-spacing: 0.03em;
+    }
+    .detail-text { font-size: 14px; color: var(--text); line-height: 1.7; }
+
+    .verdict-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      background: var(--accent-soft); border-left: 4px solid var(--accent);
+      border-radius: 12px; padding: 12px 16px; font-size: 13.5px;
+    }
+    .verdict-text strong { color: var(--accent-dark); }
+    .copy-url {
+      padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: 12px; font-weight: 600;
+      cursor: pointer; flex-shrink: 0;
+    }
+
+    .raw-box {
+      display: none; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 22px; white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px;
+      line-height: 1.7; overflow-x: auto;
+    }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%);
+      background: #111827; color: #fff; padding: 10px 20px; border-radius: 999px;
+      font-size: 13px; display: none; z-index: 100;
+    }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; padding: 16px 14px 56px; }
+      .sidebar { display: none; }
+      .detail-grid { grid-template-columns: 1fr; }
+      .proj-card { padding: 18px; }
+      .hero { padding: 22px 20px; }
+      .hero h1 { font-size: 21px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <a class="back-link" href="/">← 返回主页</a>
+        <span>📚 GitHub AI 开源深度周报</span>
+      </div>
+      <div class="tools">
+        <select id="issueSelect" aria-label="选择期数"></select>
+        <button class="btn" id="viewModeBtn">📄 原文视图</button>
+        <button class="btn" id="copyMdBtn">📋 复制 MD</button>
+        <a class="btn btn-primary" id="dlBtn" href="./files/latest.md" download>⬇ 下载 .md</a>
+        <button class="btn" id="themeBtn">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">加载目录中...</aside>
+    <main>
+      <div id="richView">正在加载深度周报...</div>
+      <pre class="raw-box" id="rawView"></pre>
+    </main>
+  </div>
+
+  <div class="toast" id="toast">已复制</div>
+
+  <script>
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('themeBtn');
+    function applyTheme(t) {
+      root.setAttribute('data-theme', t);
+      themeBtn.textContent = t === 'dark' ? '☀️' : '🌙';
+    }
+    applyTheme(localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+    themeBtn.onclick = () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('theme', next);
+      applyTheme(next);
+    };
+
+    let currentMd = '';
+    let showRaw = false;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => t.style.display = 'none', 1800);
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderAll(report) {
+      document.getElementById('sidebar').innerHTML = report.sections.map(sec => `
+        <div class="toc-sec">
+          <div class="toc-sec-title">${esc(sec.tabLabel)} · ${sec.items.length}项</div>
+          ${sec.items.map((it, idx) => `
+            <a class="toc-link" href="#${sec.key}-${idx}">
+              <span class="toc-name">${idx + 1}. ${esc(it.name.split('/')[1] || it.name)}</span>
+              <span class="toc-stat">${sec.key === 'trending' ? esc(it.gainK) : esc(it.starsK)}</span>
+            </a>
+          `).join('')}
+        </div>
+      `).join('');
+
+      let html = `
+        <section class="hero">
+          <div class="hero-meta">
+            <span>📅 期数：${esc(report.date)}</span>
+            <span>🕒 更新时间：${esc(report.generatedAt)}</span>
+            <span>⭐ Star 统一按 k 计量</span>
+          </div>
+          <h1>${esc(report.title)}</h1>
+          <div class="trend-box"><strong>🧭 本期核心趋势导读：</strong>${esc(report.trendSummary)}</div>
+        </section>
+      `;
+
+      report.sections.forEach(sec => {
+        const extraCol = sec.key === 'trending' ? '7天新增' : sec.key === 'rising' ? '创建日期' : '语言';
+        html += `
+          <div class="section-head">
+            <h2>${esc(sec.tabLabel)} ${esc(sec.title)}</h2>
+            <span>${esc(sec.subtitle)}</span>
+          </div>
+          <table class="overview-table">
+            <thead><tr><th>#</th><th>项目</th><th>Star</th><th>${extraCol}</th><th>一句话亮点</th></tr></thead>
+            <tbody>
+              ${sec.items.map((it, idx) => `
+                <tr>
+                  <td>${idx + 1}</td>
+                  <td><a href="#${sec.key}-${idx}">${esc(it.name)}</a></td>
+                  <td><strong>${esc(it.starsK)}</strong></td>
+                  <td>${sec.key === 'trending' ? `<strong style="color:var(--amber)">${esc(it.gainK)}</strong>` : sec.key === 'rising' ? esc(it.createdAt) : esc(it.lang)}</td>
+                  <td>${esc(it.tagline)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        `;
+
+        sec.items.forEach((it, idx) => {
+          const starsIcon = '⭐'.repeat(Math.max(1, Math.min(5, it.rating || 4)));
+          html += `
+            <article class="proj-card" id="${sec.key}-${idx}">
+              <div class="proj-top">
+                <div class="proj-title-row">
+                  <span class="rank-num">${idx + 1}</span>
+                  <a class="proj-link" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.name)} ↗</a>
+                </div>
+                <div class="badges">
+                  <span class="pill star">★ ${esc(it.starsK)}</span>
+                  ${sec.key === 'trending' ? `<span class="pill hot">🔥 本周 ${esc(it.gainK)}</span>` : ''}
+                  ${sec.key === 'rising' ? `<span class="pill hot">🆕 ${esc(it.createdAt)}</span>` : ''}
+                  <span class="pill">${esc(it.lang)}</span>
+                  <span class="pill">${starsIcon}</span>
+                </div>
+              </div>
+              <div class="tagline">${esc(it.tagline)}</div>
+              <div class="hl-row">
+                ${(it.highlights || []).map(h => `<span class="hl-chip">✦ ${esc(h)}</span>`).join('')}
+              </div>
+              <div class="detail-grid">
+                <div class="detail-cell">
+                  <div class="detail-label">📌 项目定位（干什么的）</div>
+                  <div class="detail-text">${esc(it.what)}</div>
+                </div>
+                <div class="detail-cell">
+                  <div class="detail-label">⚡ 核心竞争力与壁垒</div>
+                  <div class="detail-text">${esc(it.moat)}</div>
+                </div>
+                <div class="detail-cell">
+                  <div class="detail-label">⚔️ 主要竞品与差异</div>
+                  <div class="detail-text">${esc(it.competitors)}</div>
+                </div>
+                <div class="detail-cell">
+                  <div class="detail-label">🎯 使用场景与落地建议</div>
+                  <div class="detail-text">${esc(it.scenarios)}</div>
+                </div>
+              </div>
+              <div class="verdict-bar">
+                <div class="verdict-text"><strong>💡 个人开发者建议：</strong>${esc(it.verdict)}</div>
+                <button class="copy-url" data-url="${esc(it.url)}">复制仓库链接</button>
+              </div>
+            </article>
+          `;
+        });
+      });
+
+      const rich = document.getElementById('richView');
+      rich.innerHTML = html;
+      rich.querySelectorAll('.copy-url').forEach(btn => {
+        btn.onclick = () => navigator.clipboard.writeText(btn.dataset.url).then(() => showToast('已复制 GitHub 链接'));
+      });
+    }
+
+    async function loadIssue(dateStr) {
+      const jsonPath = dateStr ? `./files/${dateStr}.json` : './files/latest.json';
+      const mdPath = dateStr ? `./files/${dateStr}.md` : './files/latest.md';
+      const [jsonRes, mdRes] = await Promise.all([
+        fetch(`${jsonPath}?t=${Date.now()}`),
+        fetch(`${mdPath}?t=${Date.now()}`)
+      ]);
+      const report = await jsonRes.json();
+      currentMd = await mdRes.text();
+      document.getElementById('rawView').textContent = currentMd;
+      renderAll(report);
+      const dl = document.getElementById('dlBtn');
+      dl.href = mdPath;
+      dl.setAttribute('download', `github-ai-weekly-${report.date}.md`);
+    }
+
+    document.getElementById('viewModeBtn').onclick = () => {
+      showRaw = !showRaw;
+      document.getElementById('richView').style.display = showRaw ? 'none' : 'block';
+      document.getElementById('rawView').style.display = showRaw ? 'block' : 'none';
+      document.getElementById('viewModeBtn').textContent = showRaw ? '🎴 卡片视图' : '📄 原文视图';
+    };
+
+    document.getElementById('copyMdBtn').onclick = () => {
+      navigator.clipboard.writeText(currentMd).then(() => showToast('已复制完整 Markdown 原文'));
+    };
+
+    fetch('./files/index.json?t=' + Date.now())
+      .then(r => r.json())
+      .then(index => {
+        const sel = document.getElementById('issueSelect');
+        sel.innerHTML = index.map(it => `<option value="${it.date}">${it.date} 深度周报</option>`).join('');
+        sel.onchange = e => loadIssue(e.target.value);
+        if (index.length) loadIssue(index[0].date);
+      })
+      .catch(() => {
+        document.getElementById('richView').textContent = '加载失败，请刷新重试';
+      });
+  </script>
+  <script src="/effects.js" defer></script>
+</body>
+</html>

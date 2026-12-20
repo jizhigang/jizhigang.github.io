@@ -270,7 +270,7 @@
 
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 16px;
     }
 
@@ -445,11 +445,14 @@
         </div>
 
         <div class="actions">
-          <a class="btn btn-primary" href="/daily/">
-            📰 全球 AI 早报 →
+          <a class="btn btn-primary" href="/reports/">
+            📚 GitHub AI 周报 →
+          </a>
+          <a class="btn btn-secondary" href="/daily/">
+            📰 全球 AI 早报
           </a>
           <a class="btn btn-secondary" href="/games/">
-            🎮 小游戏大厅 (5款)
+            🎮 小游戏 (5款)
           </a>
           <a class="btn btn-secondary" href="https://github.com/jizhigang" target="_blank" rel="noopener">
             GitHub ↗
@@ -482,17 +485,17 @@
           <span class="section-note">持续更新中</span>
         </div>
         <div class="projects-grid">
-          <article class="project-item">
+          <a class="project-item" href="/reports/" style="text-decoration: none; color: inherit;">
             <div>
-              <div class="project-icon">🧩</div>
-              <div class="project-name">轻享工具箱小程序</div>
-              <p class="project-desc">集成了番茄专注钟、本地待办清单、日常决策抽签与微信原生能力体验的轻量微信小程序。</p>
+              <div class="project-icon">📚</div>
+              <div class="project-name">GitHub AI 开源周报 ↗</div>
+              <p class="project-desc">总榜 Top 5、7 天飙升 Top 5 与 30 天黑马深度拆解，含定位、核心竞争力、竞品对比与使用场景。</p>
             </div>
             <div class="tags">
-              <span class="tag">微信小程序</span>
-              <span class="tag">JavaScript</span>
+              <span class="tag">每周一更新</span>
+              <span class="tag">Star 深度榜</span>
             </div>
-          </article>
+          </a>
 
           <a class="project-item" href="/games/" style="text-decoration: none; color: inherit;">
             <div>
@@ -517,6 +520,18 @@
               <span class="tag">Gemini 驱动</span>
             </div>
           </a>
+
+          <article class="project-item">
+            <div>
+              <div class="project-icon">🧩</div>
+              <div class="project-name">轻享工具箱小程序</div>
+              <p class="project-desc">集成了 AI 开源周报、5 款摸鱼小游戏、番茄专注钟、待办清单与阿里云排行榜的轻量小程序。</p>
+            </div>
+            <div class="tags">
+              <span class="tag">微信小程序</span>
+              <span class="tag">阿里云后端</span>
+            </div>
+          </article>
         </div>
       </section>
 
