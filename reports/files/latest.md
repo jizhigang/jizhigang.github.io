@@ -1,10 +1,10 @@
-# GitHub AI 开源项目深度周报（2026-12-20）
+# GitHub AI 开源项目深度周报（2026-12-21）
 
-> 生成时间：2026-12-20 17:57（北京时间） · 存档于阿里云服务器 `182.92.177.93` · Star 统一按 `k` 计量
+> 生成时间：2026-12-21 09:19（北京时间） · 存档于阿里云服务器 `182.92.177.93` · Star 统一按 `k` 计量
 
 ## 🧭 本期核心趋势导读
 
-本期 GitHub AI 开源生态呈现三大清晰主线：1）“个人常驻 Agent + 多 Agent 编队”彻底统治流量（OpenClaw 逼近 400k ★、Orca 一周暴涨 +19.2k）；2）Coding Agent 进入“精细工程化与省 Token”深水区（Ponytail、Context-Mode、Superpowers 持续霸榜）；3）消费级硬件本地推理与桌面语音操控爆发（Magnitude 跨 SSD 推理、Freefall 5 天狂揽 34.7k ★）。
+本期 GitHub AI 开源生态呈现三大清晰主线：1）“个人常驻 Agent + 多 Agent 编队”彻底统治流量（OpenClaw 逼近 400k ★、Orca 一周暴涨 +19.6k）；2）Coding Agent 进入“精细工程化与省 Token”深水区（Ponytail、Context-Mode、Superpowers 持续霸榜）；3）消费级硬件本地推理与桌面语音操控爆发（Magnitude 跨 SSD 推理、Freefall 5 天狂揽 34.7k ★）。
 
 ---
 
@@ -13,10 +13,10 @@
 | 排名 | 项目 | 总 Star | 语言 | 一句话亮点 |
 | :---: | :--- | :---: | :---: | :--- |
 | 1 | [openclaw/openclaw](https://github.com/openclaw/openclaw) | **396.5k** | TypeScript | 全平台常驻个人 AI Agent 网关，真正替你动手干活的“龙虾” |
-| 2 | [obra/superpowers](https://github.com/obra/superpowers) | **341.1k** | Shell | 给 AI 编程 Agent 装上资深架构师的工程纪律 |
-| 3 | [affaan-m/ECC](https://github.com/affaan-m/ECC) | **325.4k** | JavaScript | AI Agent 全套性能调优、记忆与安全护栏底座 |
-| 4 | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | **274.7k** | Python | 拥有跨会话持久记忆、越用越懂你的自进化 Agent |
-| 5 | [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) | **222.1k** | TypeScript | 把整个互联网变成 AI Agent 可直接吞咽的干净知识 |
+| 2 | [obra/superpowers](https://github.com/obra/superpowers) | **341.3k** | Shell | 给 AI 编程 Agent 装上资深架构师的工程纪律 |
+| 3 | [affaan-m/ECC](https://github.com/affaan-m/ECC) | **325.8k** | JavaScript | AI Agent 全套性能调优、记忆与安全护栏底座 |
+| 4 | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | **274.9k** | Python | 拥有跨会话持久记忆、越用越懂你的自进化 Agent |
+| 5 | [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) | **222.4k** | TypeScript | 把整个互联网变成 AI Agent 可直接吞咽的干净知识 |
 
 ### 1. [openclaw/openclaw](https://github.com/openclaw/openclaw)（396.5k ★ · TypeScript）
 > **全平台常驻个人 AI Agent 网关，真正替你动手干活的“龙虾”**　｜　关注指数：⭐⭐⭐⭐⭐　｜　`全平台 IM 接入` · `本地隐私可控` · `插件与技能生态最强`
@@ -27,7 +27,7 @@
 - **使用场景**：非常适合想打造“随身私人助理”的开发者：比如在公司用手机发条消息，远程让家里的 Mac 或云端 2核2G 服务器帮你抓资料、改代码、整理周报、发邮件或执行定时监控；也适合做个人自动化中枢。
 - **💡 个人开发者建议**：强烈值得上手体验！你本地和阿里云服务器都很适合部署，是理解现代个人 Agent 架构的标杆项目。
 
-### 2. [obra/superpowers](https://github.com/obra/superpowers)（341.1k ★ · Shell）
+### 2. [obra/superpowers](https://github.com/obra/superpowers)（341.3k ★ · Shell）
 > **给 AI 编程 Agent 装上资深架构师的工程纪律**　｜　关注指数：⭐⭐⭐⭐⭐　｜　`TDD 驱动开发` · `零侵入技能包` · `显著降低 AI 幻觉`
 
 - **项目定位**：Superpowers 是一套面向 AI 编程 Agent（Coding Agent）的工程化技能框架（Skills）与软件开发方法论。它通过精心编排的思考与执行规程，把需求澄清、方案设计、测试驱动开发（TDD）、分步实现、系统化调试与代码审查固化为标准动作，解决 AI 写中大型代码“一改就崩”的老大难问题。
@@ -36,7 +36,7 @@
 - **使用场景**：当你用 Antigravity CLI、Claude Code、Codex 或 Cursor 开发真实上线项目（如完整微信小程序、服务端后端、商业网站）时，引入这套流程能大幅减少返工和隐蔽 Bug。
 - **💡 个人开发者建议**：如果你打算长期靠 AI 独立做产品，强烈建议读一遍它的核心工作流思路，投入 15 分钟能省下后面几十小时排错时间。
 
-### 3. [affaan-m/ECC](https://github.com/affaan-m/ECC)（325.4k ★ · JavaScript）
+### 3. [affaan-m/ECC](https://github.com/affaan-m/ECC)（325.8k ★ · JavaScript）
 > **AI Agent 全套性能调优、记忆与安全护栏底座**　｜　关注指数：⭐⭐⭐⭐⭐　｜　`记忆与技能一体` · `安全护栏完善` · `先调研再写码`
 
 - **项目定位**：ECC（Everything / Agent Harness Optimization System）是一套面向重度 AI 编程与自动化 Agent 的运行底座优化系统。它把技能编排（Skills）、直觉规则（Instincts）、跨会话记忆管理、权限安全防线和“先研究再动手”的研发流程打包成一套系统工程。
@@ -45,7 +45,7 @@
 - **使用场景**：适合每天重度依赖命令行 Coding Agent 写代码、管理多个代码仓库的个人开发者或小团队，用来统一团队的 Agent 规范与安全边界。
 - **💡 个人开发者建议**：可作为进阶参考库按需摘取其中的安全规则和记忆策略，无需一口气全盘照搬。
 
-### 4. [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)（274.7k ★ · Python）
+### 4. [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)（274.9k ★ · Python）
 > **拥有跨会话持久记忆、越用越懂你的自进化 Agent**　｜　关注指数：⭐⭐⭐⭐⭐　｜　`跨会话长期记忆` · `技能自动沉淀` · `模型中立开放`
 
 - **项目定位**：由知名开源大模型研究机构 Nous Research 打造的自主个人 Agent。它的核心愿景是“The agent that grows with you”——不仅能完成你当下交办的任务，还会在长期交互中持续积累对你的偏好、项目背景和成功经验。
@@ -54,7 +54,7 @@
 - **使用场景**：适合需要长期持续推进的个人研究助手、技术学习搭档、跨多周连续迭代的个人项目管家，以及喜欢折腾开源模型（如 Qwen、DeepSeek、Llama）的 Python 开发者。
 - **💡 个人开发者建议**：Python 技术栈且代码结构清晰，如果你想自己二开一个带长期记忆的服务端 Agent，它的记忆设计非常值得抄作业。
 
-### 5. [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl)（222.1k ★ · TypeScript）
+### 5. [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl)（222.4k ★ · TypeScript）
 > **把整个互联网变成 AI Agent 可直接吞咽的干净知识**　｜　关注指数：⭐⭐⭐⭐⭐　｜　`动态网页渲染` · `直出干净 Markdown` · `支持 MCP 与自托管`
 
 - **项目定位**：Firecrawl 是专为大模型、RAG 知识库与 AI Agent 打造的网页抓取与结构化提取基础设施。只要丢给它一个网址，它就能自动处理 JavaScript 动态渲染、绕过常见页面噪声（广告、导航栏、弹窗），输出干净规整的 Markdown 或按 Schema 抽取的 JSON。
@@ -69,13 +69,13 @@
 
 | 排名 | 项目 | 7天新增 | 总 Star | 语言 | 一句话亮点 |
 | :---: | :--- | :---: | :---: | :---: | :--- |
-| 1 | [stablyai/orca](https://github.com/stablyai/orca) | **+19.2k** | 197.6k | TypeScript | 用已有会员订阅同时指挥一整支 AI 编程编队 |
-| 2 | [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) | **+9.2k** | 20.7k | Python | 面向合规红队演练的自主安全渗透测试 Agent |
-| 3 | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | **+6.7k** | 216.9k | JavaScript | 专治 AI 爱写冗余代码的“最懒资深工程师”思维插件 |
-| 4 | [mksglu/context-mode](https://github.com/mksglu/context-mode) | **+5.5k** | 43.0k | JavaScript | 把工具冗长日志踢出上下文，最高狂省 99% Token |
-| 5 | [magnitudedev/magnitude](https://github.com/magnitudedev/magnitude) | **+4.8k** | 23.1k | Rust | 跨 GPU + 内存 + SSD 协同调度，普通电脑也能跑超大模型 |
+| 1 | [stablyai/orca](https://github.com/stablyai/orca) | **+19.6k** | 199.0k | TypeScript | 用已有会员订阅同时指挥一整支 AI 编程编队 |
+| 2 | [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon) | **+9.5k** | 21.1k | Python | 面向合规红队演练的自主安全渗透测试 Agent |
+| 3 | [mattpocock/skills](https://github.com/mattpocock/skills) | **+7.8k** | 353.9k | Shell | Shell 生态高关注度 AI 开源项目 |
+| 4 | [mksglu/context-mode](https://github.com/mksglu/context-mode) | **+4.7k** | 43.2k | JavaScript | 把工具冗长日志踢出上下文，最高狂省 99% Token |
+| 5 | [magnitudedev/magnitude](https://github.com/magnitudedev/magnitude) | **+4.5k** | 23.4k | Rust | 跨 GPU + 内存 + SSD 协同调度，普通电脑也能跑超大模型 |
 
-### 1. [stablyai/orca](https://github.com/stablyai/orca)（197.6k ★ · 本周 +19.2k · TypeScript）
+### 1. [stablyai/orca](https://github.com/stablyai/orca)（199.0k ★ · 本周 +19.6k · TypeScript）
 > **用已有会员订阅同时指挥一整支 AI 编程编队**　｜　关注指数：⭐⭐⭐⭐⭐　｜　`复用现有订阅省钱` · `多 Agent 并行编队` · `手机/桌面跨端控制`
 
 - **项目定位**：Orca 本周狂涨近 20k Star 登顶 GitHub Trending 榜首！它是一个多 Agent 编队指挥台，核心能力是把你已经付费订阅的编程助手（如 Antigravity / Agy、Claude Code、Codex、Grok 等）统一纳管起来，同时在多个分支/工作区里并行干活。
@@ -84,7 +84,7 @@
 - **使用场景**：正好切中“人在公司/路上，想指挥家里 Mac 或云端服务器上的 AI 写代码、修 Bug、跑测试”的场景，或一个人同时推进前端、后端、文档三条开发线。
 - **💡 个人开发者建议**：强烈推荐关注！它完美回应了你之前问的“如何在外面远程操作家里电脑上的 AI”这一需求。
 
-### 2. [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon)（20.7k ★ · 本周 +9.2k · Python）
+### 2. [BitterSecurity/Decepticon](https://github.com/BitterSecurity/Decepticon)（21.1k ★ · 本周 +9.5k · Python）
 > **面向合规红队演练的自主安全渗透测试 Agent**　｜　关注指数：⭐⭐⭐⭐　｜　`自动侦察与漏洞验证` · `红队闭环工作流` · `安全研究热点`
 
 - **项目定位**：Decepticon 是一款面向网络安全红队（Red Team）的自主渗透测试 Agent，能围绕目标资产自动规划信息搜集、端口与服务探测、漏洞假设验证与攻击路径串联，并输出结构化渗透报告。
@@ -93,16 +93,16 @@
 - **使用场景**：仅限合法授权前提下的企业红队演练、自有云服务器与 Web 应用上线前安全自检、网络安全教学与 CTF 靶场研究（切勿对未授权目标使用）。
 - **💡 个人开发者建议**：偏垂直安全领域，普通应用开发者了解趋势即可；如果你未来做重要线上业务，可用同类合规扫描思路给自己的阿里云服务器做体检。
 
-### 3. [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)（216.9k ★ · 本周 +6.7k · JavaScript）
-> **专治 AI 爱写冗余代码的“最懒资深工程师”思维插件**　｜　关注指数：⭐⭐⭐⭐⭐　｜　`反过度设计神器` · `极简精准改动` · `顺带大幅省 Token`
+### 3. [mattpocock/skills](https://github.com/mattpocock/skills)（353.9k ★ · 本周 +7.8k · Shell）
+> **Shell 生态高关注度 AI 开源项目**　｜　关注指数：⭐⭐⭐⭐　｜　`Shell 开发` · `353.9k Star` · `开源可扩展`
 
-- **项目定位**：Ponytail 爆火的原因只有一句直击灵魂的口号：“让你的 AI Agent 像房间里最懒的资深工程师一样思考——最好的代码就是你根本没写出来的代码。”它是一套极简主义编程 Agent 行为约束与提示词工具。
-- **核心竞争力**：当前最强的大模型往往有“过度热心”的毛病：让你修一个小按钮，它顺手重构三个文件、加两层工厂模式。Ponytail 强迫 AI 先问“能不能删代码、能不能用原生能力 5 行搞定”，大幅降低代码复杂度和后续维护心智负担。
-- **竞品对比**：同类项目包括 obra/superpowers（偏完整研发流程）、JuliusBrussee/caveman（主打压缩回复字数省 Token）以及开发者自维护的精简风格规则文件。
-- **使用场景**：日常使用任何 AI 编程助手开发个人小工具、小程序、脚本或维护老项目时开启，避免项目被 AI 越写越臃肿。
-- **💡 个人开发者建议**：非常贴合个人独立开发者的“小而美”哲学，拿来看看它的核心原则就能立刻改善你日常和 AI 协作的提示词！
+- **项目定位**：基于 Shell 生态构建的前沿 AI 开源项目，官方定位为：Skills for Real Engineers. Straight from my .agents directory.。
+- **核心竞争力**：近期在 GitHub 社区获得极高关注度（当前累计 353.9k Star），完全开源便于查看源码、二次定制和私有化部署，社区迭代活跃。
+- **竞品对比**：同类赛道存在多款开源框架与商业 SaaS 服务，建议打开项目 README 重点对比其架构轻重、模型兼容性与性能评测数据。
+- **使用场景**：适合 Shell 技术栈开发者快速验证前沿 AI 想法、集成进自动化工作流，或作为参考架构用于个人项目孵化。
+- **💡 个人开发者建议**：新上榜热门项目，建议先点进仓库主页浏览 README 演示与 Issue 活跃度，按需收藏。
 
-### 4. [mksglu/context-mode](https://github.com/mksglu/context-mode)（43.0k ★ · 本周 +5.5k · JavaScript）
+### 4. [mksglu/context-mode](https://github.com/mksglu/context-mode)（43.2k ★ · 本周 +4.7k · JavaScript）
 > **把工具冗长日志踢出上下文，最高狂省 99% Token**　｜　关注指数：⭐⭐⭐⭐⭐　｜　`最高省 99% 上下文` · `SQLite FTS5 本地检索` · `零遥测全本地`
 
 - **项目定位**：Context-Mode 是一款免费、完全本地运行、零遥测的 Coding Agent 上下文瘦身插件。每当 Agent 运行构建日志、长篇测试输出或抓取大型网页时，它把原始巨量文本拦截进本地沙箱与 SQLite FTS5 全文索引库，只让 Agent 按需精准检索关键片段。
@@ -111,7 +111,7 @@
 - **使用场景**：开发过程中需要频繁跑编译、单元测试、抓接口日志或分析超大项目源码时，装上它能让单轮会话续航翻好几倍。
 - **💡 个人开发者建议**：极其务实的工程师工具！经常觉得对话上下文涨得太快、额度不够用的人必看。
 
-### 5. [magnitudedev/magnitude](https://github.com/magnitudedev/magnitude)（23.1k ★ · 本周 +4.8k · Rust）
+### 5. [magnitudedev/magnitude](https://github.com/magnitudedev/magnitude)（23.4k ★ · 本周 +4.5k · Rust）
 > **跨 GPU + 内存 + SSD 协同调度，普通电脑也能跑超大模型**　｜　关注指数：⭐⭐⭐⭐⭐　｜　`Rust 高性能引擎` · `突破显存硬墙` · `通吃 Mac/N卡/A卡/CPU`
 
 - **项目定位**：Magnitude 是一款用 Rust 编写的新锐开源本地大模型推理引擎，核心创新是打破“模型必须全塞进显存”的限制，把超大模型的权重分层动态拆分到 GPU 显存、系统内存（RAM）乃至高速 NVMe SSD 上协同流式推理。
@@ -126,13 +126,13 @@
 
 | 排名 | 项目 | Star | 创建日期 | 语言 | 一句话亮点 |
 | :---: | :--- | :---: | :---: | :---: | :--- |
-| 1 | [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall) | **34.8k** | 2026-12-15 | Python | 开源版 OpenAI Skydive：张嘴说话，AI 直接帮你点 Mac 屏幕 |
-| 2 | [alesha-pro/llm.asm](https://github.com/alesha-pro/llm.asm) | **9.1k** | 2026-11-25 | Assembly | 抛弃 Linux 和 CUDA，纯汇编在裸机上飙出 150 tok/s |
-| 3 | [HKUDS/Game-Anything](https://github.com/HKUDS/Game-Anything) | **8.6k** | 2026-12-06 | JavaScript | 港大开源：把任何枯燥知识点一键变成可玩互动小游戏 |
-| 4 | [51bodila/all-uncensored-ai](https://github.com/51bodila/all-uncensored-ai) | **8.2k** | 2026-12-10 | Python | 一条命令体检你的设备，零门槛装好离线私有本地 AI |
-| 5 | [saadkamal/opensky](https://github.com/saadkamal/opensky) | **6.4k** | 2026-12-14 | JavaScript | JavaScript 生态高关注度 AI 开源项目 |
+| 1 | [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall) | **36.2k** | 2026-12-15 | Python | 开源版 OpenAI Skydive：张嘴说话，AI 直接帮你点 Mac 屏幕 |
+| 2 | [alesha-pro/llm.asm](https://github.com/alesha-pro/llm.asm) | **9.2k** | 2026-11-25 | Assembly | 抛弃 Linux 和 CUDA，纯汇编在裸机上飙出 150 tok/s |
+| 3 | [HKUDS/Game-Anything](https://github.com/HKUDS/Game-Anything) | **8.7k** | 2026-12-06 | JavaScript | 港大开源：把任何枯燥知识点一键变成可玩互动小游戏 |
+| 4 | [51bodila/all-uncensored-ai](https://github.com/51bodila/all-uncensored-ai) | **8.3k** | 2026-12-10 | Python | 一条命令体检你的设备，零门槛装好离线私有本地 AI |
+| 5 | [saadkamal/opensky](https://github.com/saadkamal/opensky) | **6.6k** | 2026-12-14 | JavaScript | JavaScript 生态高关注度 AI 开源项目 |
 
-### 1. [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall)（34.8k ★ · 创建于 2026-12-15 · Python）
+### 1. [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall)（36.2k ★ · 创建于 2026-12-15 · Python）
 > **开源版 OpenAI Skydive：张嘴说话，AI 直接帮你点 Mac 屏幕**　｜　关注指数：⭐⭐⭐⭐⭐　｜　`语音+视觉操控 Mac` · `一周狂揽 34k+ Star` · `支持接入任意模型`
 
 - **项目定位**：Freefall 仅开源 5 天就在 GitHub 暴涨超 34k Star，定位为“OpenAI Skydive 的头号开源替代品”。它是一款专为 macOS 打造的“实时语音 + 屏幕视觉”桌面 Agent，核心体验就四个字：Talk, it clicks（动动嘴，它看懂屏幕帮你点）。
@@ -141,7 +141,7 @@
 - **使用场景**：日常在 Mac 上懒得手动点来点去时，语音指挥它跨浏览器和桌面软件填表单、整理文件、批量操作后台页面，或为不熟悉复杂软件操作的人提供语音代办。
 - **💡 个人开发者建议**：你用的正好是 macOS！这个项目代表了下一代“语音接管桌面”的新形态，强烈建议 Star 收藏或周末试玩。
 
-### 2. [alesha-pro/llm.asm](https://github.com/alesha-pro/llm.asm)（9.1k ★ · 创建于 2026-11-25 · Assembly）
+### 2. [alesha-pro/llm.asm](https://github.com/alesha-pro/llm.asm)（9.2k ★ · 创建于 2026-11-25 · Assembly）
 > **抛弃 Linux 和 CUDA，纯汇编在裸机上飙出 150 tok/s**　｜　关注指数：⭐⭐⭐⭐　｜　`纯 x86-64/SASS 汇编` · `无 OS 无 CUDA 裸机跑` · `单张 3090 飙 150 tok/s`
 
 - **项目定位**：本周最具极客精神的硬核黑马项目：作者干脆绕过了 Linux 操作系统、驱动程序和 NVIDIA CUDA 软件栈，直接用纯 x86-64 NASM 汇编和 SM86 GPU SASS 机器码，在 UEFI Ring-0 裸机层手搓了一个“自进化 AI 操作系统”。
@@ -150,7 +150,7 @@
 - **使用场景**：主要面向底层系统架构师、编译器与 GPU 推理引擎优化研究者学习裸机硬件调度、显存压缩和极致性能压榨，不适合普通业务直接拿来生产部署。
 - **💡 个人开发者建议**：属于“膜拜大神 + 拓宽技术视野”级别的宝藏项目，看懂它证明了消费级显卡的推理潜力还远没被榨干。
 
-### 3. [HKUDS/Game-Anything](https://github.com/HKUDS/Game-Anything)（8.6k ★ · 创建于 2026-12-06 · JavaScript）
+### 3. [HKUDS/Game-Anything](https://github.com/HKUDS/Game-Anything)（8.7k ★ · 创建于 2026-12-06 · JavaScript）
 > **港大开源：把任何枯燥知识点一键变成可玩互动小游戏**　｜　关注指数：⭐⭐⭐⭐⭐　｜　`万物皆可游戏化学习` · `港大明星实验室出品` · `极佳的产品孵化灵感`
 
 - **项目定位**：Game-Anything 由香港大学数据科学实验室（HKUDS，曾打造 LightRAG 等多个高星爆款）开源，主打理念“Play Games, Learn Anything”——利用大模型把原本枯燥的论文、教材、代码文档或行业知识，自动转化成有趣、可交互的闯关小游戏。
@@ -159,7 +159,7 @@
 - **使用场景**：个人把想学的专业知识/英语/考证考点生成小游戏来学；更赞的是，独立开发者可以直接借鉴它的思路，做一个“输入知识点生成闯关小游戏”的微信小程序或网页工具，极易在小红书传播！
 - **💡 个人开发者建议**：强烈推荐结合你刚做的微信小程序和小游戏大厅来看！“AI + 游戏化学习”是非常有变现潜力的垂直赛道。
 
-### 4. [51bodila/all-uncensored-ai](https://github.com/51bodila/all-uncensored-ai)（8.2k ★ · 创建于 2026-12-10 · Python）
+### 4. [51bodila/all-uncensored-ai](https://github.com/51bodila/all-uncensored-ai)（8.3k ★ · 创建于 2026-12-10 · Python）
 > **一条命令体检你的设备，零门槛装好离线私有本地 AI**　｜　关注指数：⭐⭐⭐⭐　｜　`自动检测硬件挑模型` · `一键配置 Ollama` · `100% 离线隐私免费`
 
 - **项目定位**：针对新手面对几十个开源模型和量化参数完全不知道该下哪一个的痛点，这个项目提供了一条终端命令：自动扫描你电脑或手机的 CPU、显卡显存和内存大小，智能匹配榜单里跑得动且效果最好的无审查开源模型，并自动通过 Ollama 完成安装与参数调优。
@@ -168,11 +168,11 @@
 - **使用场景**：想在家里电脑上快速体验完全离线、不受云端内容审查限制的本地私有 AI，用于小说创作、私密笔记总结、离线编程辅助或断网环境下应急使用。
 - **💡 个人开发者建议**：对刚接触本地大模型的新手非常友好；提醒使用时仍需留意模型版权许可与本地合规边界。
 
-### 5. [saadkamal/opensky](https://github.com/saadkamal/opensky)（6.4k ★ · 创建于 2026-12-14 · JavaScript）
-> **JavaScript 生态高关注度 AI 开源项目**　｜　关注指数：⭐⭐⭐⭐　｜　`JavaScript 开发` · `6.4k Star` · `开源可扩展`
+### 5. [saadkamal/opensky](https://github.com/saadkamal/opensky)（6.6k ★ · 创建于 2026-12-14 · JavaScript）
+> **JavaScript 生态高关注度 AI 开源项目**　｜　关注指数：⭐⭐⭐⭐　｜　`JavaScript 开发` · `6.6k Star` · `开源可扩展`
 
 - **项目定位**：基于 JavaScript 生态构建的前沿 AI 开源项目，官方定位为：The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper.。
-- **核心竞争力**：近期在 GitHub 社区获得极高关注度（当前累计 6.4k Star），完全开源便于查看源码、二次定制和私有化部署，社区迭代活跃。
+- **核心竞争力**：近期在 GitHub 社区获得极高关注度（当前累计 6.6k Star），完全开源便于查看源码、二次定制和私有化部署，社区迭代活跃。
 - **竞品对比**：同类赛道存在多款开源框架与商业 SaaS 服务，建议打开项目 README 重点对比其架构轻重、模型兼容性与性能评测数据。
 - **使用场景**：适合 JavaScript 技术栈开发者快速验证前沿 AI 想法、集成进自动化工作流，或作为参考架构用于个人项目孵化。
 - **💡 个人开发者建议**：新上榜热门项目，建议先点进仓库主页浏览 README 演示与 Issue 活跃度，按需收藏。
